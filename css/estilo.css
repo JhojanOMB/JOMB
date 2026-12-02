@@ -1,4 +1,9 @@
 /* Variables */
+html,
+body {
+  scroll-behavior: smooth;
+}
+
 :root {
   /* Colores base - TEMA CLARO */
   --neumo-pg: #e0e5ec;
@@ -750,6 +755,98 @@ body.menu-open {
   background: #451a1a;
 }
 
+.page-skeleton {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4rem) 1.5rem;
+}
+
+.page-skeleton__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.page-skeleton__intro {
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+}
+
+.page-skeleton__block {
+  background: linear-gradient(
+    100deg,
+    var(--surface-border) 20%,
+    var(--neumo-light) 45%,
+    var(--surface-border) 70%
+  );
+  background-size: 220% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+.page-skeleton__title {
+  width: min(22rem, 70%);
+  height: 2.25rem;
+  border-radius: 0.75rem;
+}
+
+.page-skeleton__line {
+  width: 100%;
+  height: 0.85rem;
+  border-radius: 999px;
+}
+
+.page-skeleton__line--wide { width: min(38rem, 88%); }
+.page-skeleton__line--medium { width: min(30rem, 72%); }
+.page-skeleton__line--short { width: 62%; }
+
+.page-skeleton__section-title {
+  width: min(17rem, 60%);
+  height: 1.6rem;
+  margin: 0 auto 1.4rem;
+  border-radius: 999px;
+}
+
+.page-skeleton__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.5rem;
+}
+
+.page-skeleton__card {
+  overflow: hidden;
+  border: 1px solid var(--surface-border);
+  border-radius: 1.25rem;
+  background: var(--neumo-bg);
+}
+
+.page-skeleton__image {
+  height: 11rem;
+}
+
+.page-skeleton__card-body {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.25rem;
+}
+
+@keyframes skeleton-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -120% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-skeleton__block {
+    animation: none;
+  }
+}
+
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -959,6 +1056,11 @@ body.menu-open {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  html:not(.lenis),
+  body:not(.lenis) {
+    scroll-behavior: smooth !important;
   }
 }
 

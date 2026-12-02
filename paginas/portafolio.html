@@ -2,20 +2,22 @@
 <section id="portafolio" class="mb-24 py-16 px-6 lg:px-12">
   <div class="max-w-6xl mx-auto space-y-8">
     <h2 class="text-3xl font-semibold text-center">Nuestro Portafolio</h2>
+
+    <div class="space-y-3 text-center"><h3 class="text-2xl font-semibold">Sistemas completos</h3><p class="mx-auto max-w-2xl text-gray-600">Proyectos funcionales desarrollados por JOMB. Explora sus caracteristicas y tecnologias.</p></div>
     
     <!-- Barra de búsqueda -->
-    <div class="flex justify-center">
+    <div id="portafolio-search-container" class="flex justify-center">
       <input
         type="search"
         id="portafolio-search"
-        placeholder="Buscar proyecto..."
+        placeholder="Buscar sistema..."
         aria-label="Buscar proyectos por nombre, descripción o tecnología"
         class="search-neumorph w-full md:w-1/2 border border-gray-300 rounded-full py-2 px-4"
       />
     </div>
 
     <!-- Filtros por categoría -->
-    <div class="flex justify-center gap-4">
+    <div id="portafolio-category-filters" class="flex justify-center gap-4">
       <button data-cat="all" aria-pressed="true" class="btn-neumorph is-selected px-4 py-1 rounded-full transition">Todos</button>
       <button data-cat="web" aria-pressed="false" class="btn-neumorph px-4 py-1 rounded-full transition">Web</button>
       <button data-cat="desktop" aria-pressed="false" class="btn-neumorph px-4 py-1 rounded-full transition">Desktop</button>
@@ -23,10 +25,78 @@
 
     <!-- Grid vacío: JS rellenará con tarjetas -->
     <div id="portafolio-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3" aria-live="polite"></div>
+    <div class="space-y-3 pt-12 text-center"><h3 class="text-2xl font-semibold">Dise&#241;os disponibles</h3><p class="mx-auto max-w-2xl text-gray-600">Ilustraciones y conceptos visuales que podemos adaptar a tu marca.</p></div>
+    <div id="portafolio-designs-grid" class="mx-auto grid w-full max-w-6xl grid-cols-1 justify-items-center gap-8 sm:grid-cols-2 xl:grid-cols-3" aria-live="polite"></div>
+    <div id="portafolio-parallax" class="parallax-showcase" aria-label="Escena parallax de un bosque con capas y una mora">
+      <div class="parallax-showcase__layers" aria-hidden="true">
+        <img class="parallax-showcase__layer parallax-showcase__layer--background" src="img/diseños/parallax/4.png" data-parallax-depth="8" alt="" loading="lazy" decoding="async">
+        <img class="parallax-showcase__layer parallax-showcase__layer--distant" src="img/diseños/parallax/3.png" data-parallax-depth="18" alt="" loading="lazy" decoding="async">
+        <img class="parallax-showcase__layer parallax-showcase__layer--near" src="img/diseños/parallax/2.png" data-parallax-depth="30" alt="" loading="lazy" decoding="async">
+        <img class="parallax-showcase__layer parallax-showcase__layer--ground" src="img/diseños/parallax/1.png" data-parallax-depth="42" alt="" loading="lazy" decoding="async">
+        <img class="parallax-showcase__layer parallax-showcase__layer--mora" src="img/diseños/parallax/mora.png" data-parallax-depth="54" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="parallax-showcase__content">
+        <p>Concepto interactivo</p>
+        <h3>Una escena con profundidad</h3>
+        <span>Capas independientes que reaccionan al desplazamiento.</span>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- Template de tarjeta, invisible en el DOM -->
+<template id="portafolio-design-card-template">
+  <div class="relative mx-auto my-6 h-[480px] w-full max-w-[450px]">
+    <article
+      tabindex="0"
+      class="design-card group relative h-[480px] w-full cursor-default overflow-hidden rounded-[16px] shadow-[0_0_20px_rgba(0,0,0,0.10),0_0_4px_rgba(0,0,0,0.23)] outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500"
+    >
+      <!-- Imagen y badge de fecha -->
+      <div class="relative h-[280px] w-full overflow-hidden rounded-t-[16px] bg-black">
+        <img
+          data-role="image"
+          alt=""
+          loading="lazy"
+          class="design-card-image h-full w-full object-cover object-[40%_25%] transition-[transform,opacity] duration-[1400ms] ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-[1.2] group-hover:opacity-70 group-focus-within:scale-[1.2] group-focus-within:opacity-70 motion-reduce:transition-none"
+        />
+        <div
+          data-role="date"
+          class="absolute right-[10px] top-[10px] flex h-[50px] w-[50px] flex-col items-center justify-center rounded-full bg-[#333333]/40 text-center text-[15px] font-bold leading-[18px] text-white"
+        >
+          18<br />ABR
+        </div>
+      </div>
+
+      <!-- Categoría -->
+      <div
+        data-role="category"
+        class="absolute left-3 top-3 z-20 rounded-full bg-[#333333]/60 px-3 py-1.5 text-center text-xs font-bold tracking-wide text-white"
+      >
+        DISEÑO
+      </div>
+
+      <div
+        class="design-card-panel absolute inset-x-0 top-[280px] z-10 h-[200px] overflow-hidden rounded-b-[16px] bg-white p-5 shadow-[0_10px_20px_rgba(0,0,0,0.19),0_6px_6px_rgba(0,0,0,0.23)] transition-[transform,height] duration-[1400ms] ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:h-[280px] group-hover:-translate-y-20 group-focus-within:h-[280px] group-focus-within:-translate-y-20 motion-reduce:transition-none"
+      >
+        <h3
+          data-role="title"
+          class="m-0 text-2xl font-black leading-tight text-black"
+        ></h3>
+        <p
+          data-role="subtitle"
+          class="mb-0 mt-1 text-lg font-semibold text-[#EF633D]"
+        >
+          Ilustración personalizada
+        </p>
+        <p
+          data-role="description"
+          class="mt-3 line-clamp-3 text-justify text-sm leading-6 text-gray-600 sm:text-base"
+        ></p>
+      </div>
+    </article>
+  </div>
+</template>
+
+  <!-- Template de tarjeta, invisible en el DOM -->
 <template id="portafolio-card-template">
   <div class="portafolio-card group relative overflow-hidden rounded-3xl neumorph transition-all duration-300 hover:-translate-y-1">
     <!-- Imagen -->

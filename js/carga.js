@@ -89,9 +89,53 @@
     }, 500);
   }
 
+  function mostrarEsqueleto(main) {
+    main.classList.add('is-loading');
+    main.innerHTML = `
+      <div class="page-skeleton" role="status">
+        <span class="page-skeleton__sr-only">Cargando contenido...</span>
+        <div class="page-skeleton__intro" aria-hidden="true">
+          <div class="page-skeleton__block page-skeleton__title"></div>
+          <div class="page-skeleton__block page-skeleton__line page-skeleton__line--wide"></div>
+          <div class="page-skeleton__block page-skeleton__line page-skeleton__line--medium"></div>
+        </div>
+        <section class="page-skeleton__section" aria-hidden="true">
+          <div class="page-skeleton__block page-skeleton__section-title"></div>
+          <div class="page-skeleton__grid">
+            <article class="page-skeleton__card">
+              <div class="page-skeleton__block page-skeleton__image"></div>
+              <div class="page-skeleton__card-body">
+                <div class="page-skeleton__block page-skeleton__line"></div>
+                <div class="page-skeleton__block page-skeleton__line page-skeleton__line--wide"></div>
+                <div class="page-skeleton__block page-skeleton__line page-skeleton__line--short"></div>
+              </div>
+            </article>
+            <article class="page-skeleton__card">
+              <div class="page-skeleton__block page-skeleton__image"></div>
+              <div class="page-skeleton__card-body">
+                <div class="page-skeleton__block page-skeleton__line"></div>
+                <div class="page-skeleton__block page-skeleton__line page-skeleton__line--wide"></div>
+                <div class="page-skeleton__block page-skeleton__line page-skeleton__line--short"></div>
+              </div>
+            </article>
+            <article class="page-skeleton__card">
+              <div class="page-skeleton__block page-skeleton__image"></div>
+              <div class="page-skeleton__card-body">
+                <div class="page-skeleton__block page-skeleton__line"></div>
+                <div class="page-skeleton__block page-skeleton__line page-skeleton__line--wide"></div>
+                <div class="page-skeleton__block page-skeleton__line page-skeleton__line--short"></div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
   function renderizarPagina(main, html, page) {
     main.innerHTML = html;
     main.setAttribute('aria-busy', 'false');
+    main.classList.remove('is-loading');
     if (enterTimer !== null) window.clearTimeout(enterTimer);
     main.classList.remove('is-leaving', 'is-entering');
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -106,8 +150,11 @@
     actualizarNavegacion(page);
     animarNavbar();
     inicializarModulos();
-    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-    window.scrollTo({ top: 0, behavior });
+    if (window.lenis && typeof window.lenis.scrollTo === 'function') {
+      window.lenis.scrollTo(0, { duration: 1.2 });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   async function cargarContenido(url = DEFAULT_PAGE) {
@@ -122,6 +169,7 @@
 
     const requestId = ++latestRequest;
     main.setAttribute('aria-busy', 'true');
+    mostrarEsqueleto(main);
 
     try {
       const html = await cargarVista(destino);
@@ -156,6 +204,7 @@
       message.textContent = `No se pudo cargar la página. ${error.message || 'Inténtalo de nuevo.'}`;
       main.appendChild(message);
       main.setAttribute('aria-busy', 'false');
+      main.classList.remove('is-loading');
     }
   }
 

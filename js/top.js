@@ -1,3 +1,12 @@
+if (typeof window.Lenis === 'function') {
+  window.lenis = new window.Lenis({
+    autoRaf: true,
+    smoothWheel: true,
+    lerp: 0.08,
+    respectReducedMotion: false
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const backToTop = document.getElementById('back-to-top');
   if (!backToTop) return;

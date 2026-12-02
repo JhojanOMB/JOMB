@@ -15,6 +15,10 @@
     { nombre: 'Youtube-JOMB', descripcion: 'Aplicativo para descargar videos y audios en Windows y Linux.', imagen: 'img/JOMB.webp', detalle: 'paginas/portafolio/youtube-jomb.html', category: 'desktop', tech: ['Python', 'Tkinter', 'Pytube'] }
   ];
 
+  const diseños = [
+    { nombre: 'Bojack Horseman', subtitle: 'Ilustración personalizada', descripcion: 'Bojack en un versión de dibujo de Snoppy.', imagen: 'img/diseños/bojack.jpg', alt: 'Ilustración de Bojack Horseman' }
+  ];
+
   let activeProject = null;
   let activeImage = 0;
   let returnFocus = null;
@@ -190,26 +194,85 @@
     });
   }
 
+  function renderDisenos() {
+    const grid = document.getElementById('portafolio-designs-grid');
+    const template = document.getElementById('portafolio-design-card-template');
+    if (!grid || !template) return;
+
+    grid.replaceChildren();
+    diseños.forEach((diseño) => {
+      const card = template.content.cloneNode(true);
+      const cardRoot = card.querySelector('article');
+      const image = card.querySelector('[data-role="image"]');
+      const title = card.querySelector('[data-role="title"]');
+      const subtitle = card.querySelector('[data-role="subtitle"]');
+      const description = card.querySelector('[data-role="description"]');
+      if (!cardRoot || !image) return;
+
+      cardRoot.tabIndex = 0;
+      cardRoot.setAttribute('aria-label', `Diseño: ${diseño.nombre}`);
+      cardRoot.classList.add('focus-visible:outline', 'focus-visible:outline-2', 'focus-visible:outline-offset-4', 'focus-visible:outline-violet-500');
+      image.src = diseño.imagen.replace(/ /g, '%20').replace(/ñ/g, '%C3%B1');
+      image.alt = diseño.alt || `Vista previa de ${diseño.nombre}`;
+      image.onerror = () => cardRoot.remove();
+      if (title) title.textContent = diseño.nombre;
+      if (subtitle) subtitle.textContent = diseño.subtitle || 'Diseño adaptable';
+      if (description) description.textContent = diseño.descripcion;
+      grid.appendChild(card);
+    });
+  }
+
+  let parallaxFrame = null;
+
+  function updateParallax() {
+    if (parallaxFrame !== null) return;
+    parallaxFrame = window.requestAnimationFrame(() => {
+      parallaxFrame = null;
+      const showcase = document.getElementById('portafolio-parallax');
+      if (!showcase) return;
+
+      const rect = showcase.getBoundingClientRect();
+      const travel = (window.innerHeight + rect.height) / 2;
+      const progress = Math.max(-1, Math.min(1, (window.innerHeight / 2 - (rect.top + rect.height / 2)) / travel));
+      showcase.querySelectorAll('[data-parallax-depth]').forEach((layer) => {
+        const depth = Number(layer.dataset.parallaxDepth);
+        if (Number.isFinite(depth)) layer.style.setProperty('--parallax-offset', `${(progress * depth).toFixed(2)}px`);
+      });
+    });
+  }
+
+  window.addEventListener('scroll', updateParallax, { passive: true });
+  window.addEventListener('resize', updateParallax, { passive: true });
+
   function setupPortafolioControls() {
+    renderDisenos();
+    updateParallax();
     const input = document.getElementById('portafolio-search');
     const buttons = [...document.querySelectorAll('#portafolio .btn-neumorph[data-cat]')];
+    const grid = document.getElementById('portafolio-grid');
     const debounce = window.appDom?.debounce;
     if (!input || !buttons.length) return;
+
     let category = 'all';
     const filter = () => {
       const query = input.value.trim().toLowerCase();
+      if (grid) grid.hidden = false;
       renderPortafolio(proyectos.filter((proyecto) => {
         const searchableText = [proyecto.nombre, proyecto.descripcion, ...proyecto.tech].join(' ').toLowerCase();
         return (category === 'all' || proyecto.category === category) && searchableText.includes(query);
       }));
     };
+
     input.oninput = debounce ? debounce(filter) : filter;
     buttons.forEach((button) => { button.onclick = () => {
       buttons.forEach((item) => { item.classList.remove('is-selected'); item.setAttribute('aria-pressed', 'false'); });
-      button.classList.add('is-selected'); button.setAttribute('aria-pressed', 'true'); category = button.dataset.cat || 'all'; filter();
+      button.classList.add('is-selected');
+      button.setAttribute('aria-pressed', 'true');
+      category = button.dataset.cat || 'all';
+      filter();
     }; });
     filter();
   }
 
-  window.appPortafolio = { renderPortafolio, setupPortafolioControls };
+  window.appPortafolio = { renderPortafolio, renderDisenos, setupPortafolioControls };
 })();
