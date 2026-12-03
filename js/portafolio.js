@@ -16,7 +16,7 @@
   ];
 
   const diseños = [
-    { nombre: 'Bojack Horseman', subtitle: 'Ilustración personalizada', descripcion: 'Bojack en un versión de dibujo de Snoppy.', imagen: 'img/diseños/bojack.jpg', alt: 'Ilustración de Bojack Horseman' }
+    { nombre: 'Bojack Horseman', subtitle: 'Ilustración personalizada', descripcion: 'Bojack en una versión de dibujo de Snoppy, para que veas uno de nuestros diseños para tu website.', imagen: 'img/diseños/bojack.png', alt: 'Ilustración de Bojack Horseman' }
   ];
 
   let activeProject = null;
@@ -222,31 +222,8 @@
     });
   }
 
-  let parallaxFrame = null;
-
-  function updateParallax() {
-    if (parallaxFrame !== null) return;
-    parallaxFrame = window.requestAnimationFrame(() => {
-      parallaxFrame = null;
-      const showcase = document.getElementById('portafolio-parallax');
-      if (!showcase) return;
-
-      const rect = showcase.getBoundingClientRect();
-      const travel = (window.innerHeight + rect.height) / 2;
-      const progress = Math.max(-1, Math.min(1, (window.innerHeight / 2 - (rect.top + rect.height / 2)) / travel));
-      showcase.querySelectorAll('[data-parallax-depth]').forEach((layer) => {
-        const depth = Number(layer.dataset.parallaxDepth);
-        if (Number.isFinite(depth)) layer.style.setProperty('--parallax-offset', `${(progress * depth).toFixed(2)}px`);
-      });
-    });
-  }
-
-  window.addEventListener('scroll', updateParallax, { passive: true });
-  window.addEventListener('resize', updateParallax, { passive: true });
-
   function setupPortafolioControls() {
     renderDisenos();
-    updateParallax();
     const input = document.getElementById('portafolio-search');
     const buttons = [...document.querySelectorAll('#portafolio .btn-neumorph[data-cat]')];
     const grid = document.getElementById('portafolio-grid');
