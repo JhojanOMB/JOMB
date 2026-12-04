@@ -1,55 +1,46 @@
 
   <!-- SOBRE NOSOTROS -->
-  <section id="sobre-nosotros-body" class="mb-24 py-16 px-6 lg:px-12">
-    <div class="max-w-4xl mx-auto space-y-6">
-      <h1 class="text-3xl md:text-4xl font-bold text-center">¿Quiénes somos?</h1>
+  <section id="sobre-nosotros-body" class="mb-24 px-6 py-16 lg:px-12" aria-labelledby="sobre-nosotros-title">
+    <div class="mx-auto max-w-6xl space-y-16">
+      <header class="mx-auto grid max-w-5xl items-center gap-8 rounded-3xl p-6 neumorph sm:p-8 md:grid-cols-2 md:gap-12 md:p-12">
+        <div class="mx-auto grid h-48 w-48 place-items-center rounded-full neumorph-inset sm:h-56 sm:w-56">
+          <img src="./img/Logos/JOMB.webp" alt="Logo de JOMB" class="h-44 w-44 object-contain sm:h-52 sm:w-52">
+        </div>
+        <div class="space-y-5 text-center md:text-left">
+          <h1 id="sobre-nosotros-title" class="text-3xl font-bold leading-tight md:text-4xl">¿Quiénes somos?</h1>
+          <p class="leading-relaxed text-gray-600">
+            En <span class="font-semibold text-purple-700">JOMB</span> somos una empresa colombiana especializada en el desarrollo de aplicaciones web modernas y funcionales. Combinamos diseño, tecnología y estrategia para crear experiencias digitales que conectan y generan valor.
+          </p>
+        </div>
+      </header>
 
-      <p class="text-center text-gray-600 leading-relaxed">
-        En <strong>JOMB</strong> somos una empresa colombiana especializada en el desarrollo de aplicaciones web modernas y funcionales. Combinamos diseño, tecnología y estrategia para crear experiencias digitales que conectan y generan valor.
-      </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <div class="flex items-start gap-4">
-          <div class="p-4 neumorph-inset">
-            <i class="fas fa-bolt text-indigo-600 text-2xl"></i>
-          </div>
-          <div>
-            <h6 class="font-semibold">Desarrollo Ágil</h6>
-            <p class="text-sm text-gray-600">Entrega rápida y de calidad con Django y Bootstrap.</p>
-          </div>
+      <section aria-labelledby="diferenciales-title">
+        <header class="about-section-heading">
+          <h2 id="diferenciales-title">Lo que nos caracteriza</h2>
+        </header>
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="about-value neumorph">
+            <span class="about-card-icon"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+            <h3>Desarrollo ágil</h3>
+            <p>Entrega rápida y de calidad con Django y Bootstrap.</p>
+          </article>
+          <article class="about-value neumorph">
+            <span class="about-card-icon"><i class="fas fa-palette" aria-hidden="true"></i></span>
+            <h3>Diseño moderno</h3>
+            <p>Interfaces intuitivas y adaptativas.</p>
+          </article>
+          <article class="about-value neumorph">
+            <span class="about-card-icon"><i class="fas fa-rocket" aria-hidden="true"></i></span>
+            <h3>Creatividad</h3>
+            <p>Soluciones únicas a la medida de tu marca.</p>
+          </article>
+          <article class="about-value neumorph">
+            <span class="about-card-icon"><i class="fas fa-handshake" aria-hidden="true"></i></span>
+            <h3>Compromiso</h3>
+            <p>Soporte continuo y atención personalizada.</p>
+          </article>
         </div>
-        <div class="flex items-start gap-4">
-          <div class="p-4 neumorph-inset">
-            <i class="fas fa-palette text-indigo-600 text-2xl"></i>
-          </div>
-          <div>
-            <h6 class="font-semibold">Diseño Moderno</h6>
-            <p class="text-sm text-gray-600">Interfaces intuitivas y adaptativas.</p>
-          </div>
-        </div>
-        <div class="flex items-start gap-4">
-          <div class="p-4 neumorph-inset">
-            <i class="fas fa-rocket text-indigo-600 text-2xl"></i>
-          </div>
-          <div>
-            <h6 class="font-semibold">Creatividad</h6>
-            <p class="text-sm text-gray-600">Soluciones únicas a la medida de tu marca.</p>
-          </div>
-        </div>
-        <div class="flex items-start gap-4">
-          <div class="p-4 neumorph-inset">
-            <i class="fas fa-handshake text-indigo-600 text-2xl"></i>
-          </div>
-          <div>
-            <h6 class="font-semibold">Compromiso</h6>
-            <p class="text-sm text-gray-600">Soporte continuo y atención personalizada.</p>
-          </div>
-        </div>
-      </div>
-      <div class="text-center">
-        <a href="paginas/contacto.html" data-load="paginas/contacto.html" class="mt-6 inline-block neumorph py-2 px-6 rounded-full hover:shadow-lg transition">
-          Conversemos
-        </a>
-      </div>
+      </section>
     </div>
   </section>
 
@@ -113,19 +104,6 @@
           <h3>Excelencia</h3>
           <p>Nos esforzamos por superar expectativas.</p>
         </article>
-      </div>
-    </section>
-
-    <!-- Proyectos destacados -->
-    <section id="proyectos" class="about-projects neumorph p-6 sm:p-10" aria-labelledby="proyectos-title">
-      <header class="about-section-heading">
-        <h2 id="proyectos-title">Proyectos Destacados</h2>
-      </header>
-      <div id="proyectos-grid" class="grid grid-cols-1 gap-5 md:grid-cols-2" aria-live="polite"></div>
-      <div class="mt-8 text-center">
-        <a href="paginas/portafolio.html" data-load="paginas/portafolio.html" class="btn-neumorph-morado inline-flex items-center justify-center rounded-full px-7 py-3">
-          Ver todos los proyectos
-        </a>
       </div>
     </section>
   </div>
