@@ -16,7 +16,7 @@
   ];
 
   const diseños = [
-    { nombre: 'Bojack Horseman', subtitle: 'Ilustración personalizada', descripcion: 'Bojack en una versión de dibujo de Snoppy, para que veas uno de nuestros diseños para tu website.', imagen: 'img/diseños/bojack.png', alt: 'Ilustración de Bojack Horseman' }
+    { nombre: 'Bojack Horseman', subtitle: 'Ilustración personalizada', descripcion: 'Bojack en una versión de dibujo de Snoppy, para que veas uno de nuestros diseños para tu website.', imagen: '../img/diseños/Bojack.webp', alt: 'Ilustración de Bojack Horseman' }
   ];
 
   let activeProject = null;
