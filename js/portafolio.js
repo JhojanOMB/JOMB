@@ -1,13 +1,13 @@
 (() => {
   const proyectos = [
-    { nombre: 'Tienda JOMB', descripcion: 'E-commerce con carrito dinamico y pasarela de pagos en linea.', imagen: '../img/Tienda_jomb/Dashboard.png', detalle: 'paginas/portafolio/tienda-online.html', category: 'web', tech: ['Django', 'Wompi', 'Tailwind', 'Angular'] },
-    { nombre: 'Masivos OLE! Logistics', descripcion: 'Plataforma para centralizar cotizaciones de transporte y consultar indicadores de fletes.', imagen: '../img/ole_logistics/camion.webp', detalle: 'paginas/portafolio/masivos-ole-logistics.html', category: 'web', tech: ['Django', 'Bootstrap', 'Chart.js'] },
-    { nombre: 'Finanworld', descripcion: 'Sistema de creditos de libranza para pensionados.', imagen: '../img/JOMB.webp', detalle: 'paginas/portafolio/finanworld.html', category: 'web', tech: ['Django', 'Tailwind'] },
-    { nombre: 'Youtube-JOMB', descripcion: 'Aplicativo para descargar videos y audios en Windows y Linux.', imagen: '../img/JOMB.webp', detalle: 'paginas/portafolio/youtube-jomb.html', category: 'desktop', tech: ['Python', 'Tkinter', 'Pytube'] }
+    { nombre: 'Tienda JOMB', descripcion: 'E-commerce con carrito dinamico y pasarela de pagos en linea.', imagen: './img/Tienda_jomb/Dashboard.png', detalle: 'paginas/portafolio/tienda-online.html', category: 'web', tech: ['Django', 'Wompi', 'Tailwind', 'Angular'] },
+    { nombre: 'Masivos OLE! Logistics', descripcion: 'Plataforma para centralizar cotizaciones de transporte y consultar indicadores de fletes.', imagen: './img/ole_logistics/camion.webp', detalle: 'paginas/portafolio/masivos-ole-logistics.html', category: 'web', tech: ['Django', 'Bootstrap', 'Chart.js'] },
+    { nombre: 'Finanworld', descripcion: 'Sistema de creditos de libranza para pensionados.', imagen: './img/JOMB.webp', detalle: 'paginas/portafolio/finanworld.html', category: 'web', tech: ['Django', 'Tailwind'] },
+    { nombre: 'Youtube-JOMB', descripcion: 'Aplicativo para descargar videos y audios en Windows y Linux.', imagen: './img/JOMB.webp', detalle: 'paginas/portafolio/youtube-jomb.html', category: 'desktop', tech: ['Python', 'Tkinter', 'Pytube'] }
   ];
 
   const diseños = [
-    { nombre: 'Bojack Horseman', subtitle: 'Ilustración personalizada', descripcion: 'Bojack en una versión de dibujo de Snoppy, para que veas uno de nuestros diseños para tu website.', imagen: '../img/diseños/Bojack.webp', alt: 'Ilustración de Bojack Horseman' }
+    { nombre: 'Bojack Horseman', subtitle: 'Ilustración personalizada', descripcion: 'Bojack en una versión de dibujo de Snoppy, para que veas uno de nuestros diseños para tu website.', imagen: './img/diseños/Bojack.webp', alt: 'Ilustración de Bojack Horseman' }
   ];
 
   let screenshotTrigger = null;
@@ -78,7 +78,7 @@
       const title = card.querySelector('[data-role="title"]');
       const description = card.querySelector('[data-role="desc"]');
       const tags = card.querySelector('[data-role="tags"]');
-      if (image) { image.src = proyecto.imagen; image.alt = proyecto.nombre; image.onerror = () => { image.onerror = null; image.src = '../img/JOMB.webp'; }; }
+      if (image) { image.src = proyecto.imagen; image.alt = proyecto.nombre; image.onerror = () => { image.onerror = null; image.src = './img/JOMB.webp'; }; }
       if (title) title.textContent = proyecto.nombre;
       if (description) description.textContent = proyecto.descripcion;
       if (tags && create) tags.replaceChildren(...proyecto.tech.map((tecnologia) => create('span', { class: 'rounded-full border px-3 py-1 text-xs font-semibold', text: tecnologia })));
