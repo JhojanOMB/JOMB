@@ -85,14 +85,15 @@
 
   <!-- Template de tarjeta, invisible en el DOM -->
 <template id="portafolio-card-template">
-  <div class="portafolio-card group relative overflow-hidden rounded-3xl neumorph transition-all duration-300 hover:-translate-y-1">
+  <a href="#" data-role="card" class="portafolio-card group relative block overflow-hidden rounded-3xl neumorph no-underline transition-all duration-300 hover:-translate-y-1">
     <!-- Imagen -->
     <img src="" alt="" class="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105" />
 
     <!-- Overlay al hover -->
     <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-      <!-- Contenedor genérico para acción -->
-      <div data-role="action" class="flex items-center justify-center gap-4"></div>
+      <span data-role="action" class="btn-neumorph-morado flex h-11 w-11 items-center justify-center rounded-full text-lg transition hover:-translate-y-0.5">
+        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </span>
     </div>
 
     <!-- Contenido -->
@@ -104,5 +105,5 @@
       <!-- Tech tags -->
       <div class="flex flex-wrap gap-2" data-role="tags"></div>
     </div>
-  </div>
+  </a>
 </template>
