@@ -1,1 +1,85 @@
-<section class="mx-auto max-w-5xl px-5 py-12 lg:px-8"><article class="neumorph rounded-3xl p-6 sm:p-10"><h1 class="mb-5 text-3xl font-bold text-gray-900 dark:text-white sm:text-5xl">Youtube-JOMB</h1><p class="max-w-3xl text-lg leading-8 text-gray-600 dark:text-slate-300">Aplicativo para descargar videos y audios en múltiples formatos, compatible con Windows y Linux.</p><div class="mt-8 flex flex-wrap gap-3"><span class="neumorph rounded-full px-4 py-2">Python</span><span class="neumorph rounded-full px-4 py-2">Tkinter</span><span class="neumorph rounded-full px-4 py-2">Pytube</span></div><a href="paginas/portafolio.html" class="btn-neumorph-morado mt-10 inline-flex rounded-full px-6 py-3 text-white">Volver al portafolio</a></article></section>
+<section id="youtube-jomb" class="mx-auto mb-24 w-full max-w-7xl space-y-14 px-4 py-8 sm:px-6 lg:px-10">
+  <header class="neumorph grid items-center gap-6 rounded-3xl p-6 sm:p-8 lg:grid-cols-12 lg:gap-8 lg:p-10">
+    <div class="space-y-4 lg:col-span-5">
+      <h1 class="text-2xl font-extrabold leading-tight text-gray-900 dark:text-gray-100 sm:text-3xl">Youtube-JOMB: descargas en MP4 y MP3</h1>
+      <p class="max-w-xl text-sm leading-relaxed text-gray-700 dark:text-gray-300">Aplicativo de escritorio para descargar videos y audio de YouTube con vista previa, selección de calidad y metadatos automáticos en Windows y Linux.</p>
+      <div class="space-y-2 pt-1">
+        <p class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">Tecnologías utilizadas</p>
+        <ul class="flex flex-wrap gap-2 text-xs font-semibold text-gray-800 dark:text-gray-100" aria-label="Tecnologías utilizadas">
+          <li class="neumorph-inset inline-flex items-center gap-2 rounded-full px-3 py-1.5">Python</li>
+          <li class="neumorph-inset inline-flex items-center gap-2 rounded-full px-3 py-1.5">PySide6</li>
+          <li class="neumorph-inset inline-flex items-center gap-2 rounded-full px-3 py-1.5">yt-dlp</li>
+          <li class="neumorph-inset inline-flex items-center gap-2 rounded-full px-3 py-1.5">FFmpeg</li>
+        </ul>
+      </div>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="https://github.com/JhojanOMB/Youtube-JOMB/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-neumorph-morado inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition">
+          <i data-icon="descargar" aria-hidden="true"></i>
+          <span>Descargar última versión</span>
+          <i data-icon="abrir" aria-hidden="true"></i>
+        </a>
+        <a href="paginas/portafolio.html" class="btn-neumorph-morado inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition">
+          <i data-icon="volver" aria-hidden="true"></i>
+          <span>Volver al portafolio</span>
+        </a>
+      </div>
+    </div>
+    <div class="lg:col-span-7">
+      <img src="../../img/jomb_youtube/principal.webp" alt="Interfaz principal de Youtube-JOMB" class="mx-auto block h-56 w-full rounded-2xl object-contain sm:h-72 lg:h-[26rem]" fetchpriority="high">
+    </div>
+  </header>
+
+  <section aria-labelledby="youtube-overview-title" class="space-y-6">
+    <div class="max-w-2xl space-y-2">
+      <h2 id="youtube-overview-title" class="text-2xl font-bold text-gray-900 dark:text-gray-100 sm:text-3xl">Todo lo que necesitas, en un solo lugar</h2>
+      <p class="text-gray-700 dark:text-gray-300">Interfaz limpia y sin congelarse para bajar tus videos o audios en pocos pasos.</p>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <article class="neumorph-inset flex items-start gap-4 rounded-2xl p-5">
+        <i data-icon="vista" class="text-xl text-purple-800 dark:text-purple-300" aria-hidden="true"></i>
+        <div><h3 class="font-bold text-gray-900 dark:text-gray-100">Vista previa al instante</h3><p class="mt-1 text-sm leading-relaxed text-gray-700 dark:text-gray-300">Muestra el título, el canal, la duración y la miniatura antes de descargar.</p></div>
+      </article>
+      <article class="neumorph-inset flex items-start gap-4 rounded-2xl p-5">
+        <i data-icon="video" class="text-xl text-purple-800 dark:text-purple-300" aria-hidden="true"></i>
+        <div><h3 class="font-bold text-gray-900 dark:text-gray-100">Vídeo en MP4</h3><p class="mt-1 text-sm leading-relaxed text-gray-700 dark:text-gray-300">Elige entre las resoluciones disponibles y une video y audio automáticamente.</p></div>
+      </article>
+      <article class="neumorph-inset flex items-start gap-4 rounded-2xl p-5">
+        <i data-icon="audio" class="text-xl text-purple-800 dark:text-purple-300" aria-hidden="true"></i>
+        <div><h3 class="font-bold text-gray-900 dark:text-gray-100">Audio en MP3</h3><p class="mt-1 text-sm leading-relaxed text-gray-700 dark:text-gray-300">Convierte pistas de audio con selector de calidad (128 a 320 kb/s) y carátula.</p></div>
+      </article>
+      <article class="neumorph-inset flex items-start gap-4 rounded-2xl p-5">
+        <i data-icon="carpeta" class="text-xl text-purple-800 dark:text-purple-300" aria-hidden="true"></i>
+        <div><h3 class="font-bold text-gray-900 dark:text-gray-100">Control de archivo y destino</h3><p class="mt-1 text-sm leading-relaxed text-gray-700 dark:text-gray-300">Cambia el nombre del archivo y selecciona la carpeta donde quieres guardarlo.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="youtube-steps-title" class="space-y-6">
+    <div class="max-w-2xl space-y-2">
+      <h2 id="youtube-steps-title" class="text-2xl font-bold text-gray-900 dark:text-gray-100 sm:text-3xl">Cómo usar la app</h2>
+      <p class="text-gray-700 dark:text-gray-300">Sigue estos pasos para descargar videos o audios en pocos segundos.</p>
+    </div>
+    <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <li class="neumorph rounded-2xl p-5">
+        <span class="text-sm font-bold tabular-nums text-purple-800 dark:text-purple-300">01</span>
+        <h3 class="mt-2 font-bold text-gray-900 dark:text-gray-100">Abre y pega el enlace</h3>
+        <p class="mt-1 text-sm leading-relaxed text-gray-700 dark:text-gray-300">Pega la URL de YouTube en la barra superior y pulsa Analizar.</p>
+      </li>
+      <li class="neumorph rounded-2xl p-5">
+        <span class="text-sm font-bold tabular-nums text-purple-800 dark:text-purple-300">02</span>
+        <h3 class="mt-2 font-bold text-gray-900 dark:text-gray-100">Revisa la vista previa</h3>
+        <p class="mt-1 text-sm leading-relaxed text-gray-700 dark:text-gray-300">Confirma el título, el canal y la duración del video.</p>
+      </li>
+      <li class="neumorph rounded-2xl p-5">
+        <span class="text-sm font-bold tabular-nums text-purple-800 dark:text-purple-300">03</span>
+        <h3 class="mt-2 font-bold text-gray-900 dark:text-gray-100">Elige formato y calidad</h3>
+        <p class="mt-1 text-sm leading-relaxed text-gray-700 dark:text-gray-300">Selecciona Vídeo · MP4 o Audio · MP3, nombre y carpeta.</p>
+      </li>
+      <li class="neumorph rounded-2xl p-5">
+        <span class="text-sm font-bold tabular-nums text-purple-800 dark:text-purple-300">04</span>
+        <h3 class="mt-2 font-bold text-gray-900 dark:text-gray-100">Descarga</h3>
+        <p class="mt-1 text-sm leading-relaxed text-gray-700 dark:text-gray-300">Pulsa Descargar y espera a que la barra llegue al 100 %.</p>
+      </li>
+    </ol>
+  </section>
+</section>

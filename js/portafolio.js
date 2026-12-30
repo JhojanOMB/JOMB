@@ -94,6 +94,7 @@
       }
       grid.appendChild(card);
     });
+    window.jombIcons?.hydrate(grid);
   }
 
   function renderDisenos() {

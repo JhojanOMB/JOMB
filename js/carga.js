@@ -134,6 +134,7 @@
 
   function renderizarPagina(main, html, page) {
     main.innerHTML = html;
+    window.jombIcons?.hydrate(main);
     main.setAttribute('aria-busy', 'false');
     main.classList.remove('is-loading');
     if (enterTimer !== null) window.clearTimeout(enterTimer);

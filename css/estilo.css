@@ -4,6 +4,41 @@ body {
   scroll-behavior: smooth;
 }
 
+::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 620ms cubic-bezier(.2, .75, .25, 1) both;
+  filter: url(#theme-water-ripple);
+  z-index: 2;
+}
+
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--theme-origin-x) var(--theme-origin-y)); }
+  to { clip-path: circle(var(--theme-reveal-radius) at var(--theme-origin-x) var(--theme-origin-y)); }
+}
+
+.theme-color-transition,
+.theme-color-transition body,
+.theme-color-transition body * {
+  transition-property: color, background-color, border-color, box-shadow, fill, stroke !important;
+  transition-duration: 420ms !important;
+  transition-timing-function: ease !important;
+}
+
+.theme-filter-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) { animation: none; }
+}
+
 :root {
   /* Colores base - TEMA CLARO */
   --neumo-pg: #e0e5ec;
@@ -915,6 +950,24 @@ body.menu-open {
   font-size: 1.125rem;
 }
 
+.cookie-consent-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.cookie-consent-heading [data-icon="cookie"],
+#cookie-settings [data-icon="cookie"] {
+  color: var(--primary-morado);
+  font-size: 1.2em;
+}
+
+#cookie-settings {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .cookie-consent p {
   margin: 0;
   font-size: 0.875rem;
@@ -1237,6 +1290,10 @@ html[data-bs-theme="dark"] #site-nav .max-w-7xl > ul [data-nav-link].is-active::
 #site-nav #toggle-theme i {
   font-size: 1.15rem;
   line-height: 1;
+}
+
+html[data-bs-theme="dark"] #site-nav [data-icon] {
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.82));
 }
 
 #site-nav #toggle-theme:focus-visible,

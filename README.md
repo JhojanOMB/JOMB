@@ -1,5 +1,11 @@
 # JOMB
 
+## Desarrollo
+
+El sitio usa Tailwind CSS compilado localmente para producción. Después de instalar las dependencias con `npm install`, regenera `css/tailwind.generated.css` con `npm run build:css`.
+
+Los iconos se definen en `js/iconos.js` con alias en español. En el HTML usa `data-icon="inicio"`; para contenido creado desde JavaScript usa `window.jombIcons.html('buscar')`. Los nombres `hgi-*` del registro son los nombres oficiales que reconoce Hugeicons.
+
 Soluciones digitales y soporte tecnológico para personas y empresas. En JOMB ayudamos a fortalecer la presencia en línea, simplificar tareas y mantener los equipos listos para trabajar.
 
 ## Servicios

@@ -2,31 +2,31 @@
   const servicios = [
     {
       titulo: 'Diseño Web Profesional',
-      icono: 'bi-globe2',
+      icono: 'sitioWeb',
       resumen: 'Sitios modernos, rápidos y adaptables a cada pantalla.',
       detalles: 'Diseño personalizado, optimización móvil y una base SEO para que tu marca se vea y funcione mejor.'
     },
     {
       titulo: 'Software y Licencias',
-      icono: 'bi-patch-check',
+      icono: 'licencias',
       resumen: 'Instalación de software con licencias legítimas.',
       detalles: 'Te ayudamos a instalar y configurar software original como Office, antivirus, navegadores y herramientas de productividad.'
     },
     {
       titulo: 'Mantenimiento y Soporte Técnico',
-      icono: 'bi-tools',
+      icono: 'mantenimiento',
       resumen: 'Acompañamiento técnico para que todo siga funcionando.',
       detalles: 'Mantenimiento preventivo, actualizaciones, copias de respaldo y asistencia remota según tus necesidades.'
     },
     {
       titulo: 'Apps Móviles',
-      icono: 'bi-phone',
+      icono: 'celular',
       resumen: 'Aplicaciones móviles útiles y fáciles de usar.',
       detalles: 'Experiencias para iOS y Android, con diseño centrado en las personas e integración con tus servicios.'
     },
     {
       titulo: 'Integración de APIs',
-      icono: 'bi-plug',
+      icono: 'api',
       resumen: 'Conecta tus plataformas y evita procesos repetidos.',
       detalles: 'Integramos APIs y servicios de terceros para que tus herramientas compartan información de forma coherente.'
     }
@@ -63,13 +63,13 @@
     const clickBadge = create('div', {
       class: 'service-flip-click-corner absolute top-0 right-0 grid h-20 w-20 justify-items-end items-start pt-2.5 pr-2.5 pointer-events-none',
       'aria-hidden': 'true',
-      html: '<i class="bi bi-hand-index-thumb service-flip-click-icon inline-flex items-center justify-center text-lg leading-none transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110" aria-hidden="true"></i>'
+      html: window.jombIcons.html('tocar', 'service-flip-click-icon inline-flex items-center justify-center text-lg leading-none transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110')
     });
 
     // Icono redondo centrado encima del título
     const icon = create('div', {
       class: 'service-flip-icon !w-20 !h-20 aspect-square !p-0 shrink-0 !rounded-full flex items-center justify-center mx-auto mb-4',
-      html: `<i class="bi ${service.icono} inline-flex items-center justify-center leading-none" aria-hidden="true"></i>`
+      html: window.jombIcons.html(service.icono, 'inline-flex items-center justify-center leading-none')
     });
 
     // Título centrado

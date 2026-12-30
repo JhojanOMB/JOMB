@@ -29,37 +29,6 @@
   <link rel="icon" href="./img/Logos/JOMB.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" sizes="180x180" href="./img/Logos/JOMB.ico" />
 
-  <!-- Configuración global de Tailwind y del sistema neumórfico -->
-  <script>
-    tailwind = window.tailwind || {};
-    tailwind.config = {
-      darkMode: ['class', '[data-bs-theme="dark"]'],
-      theme: {
-        extend: {
-          colors: {
-            neumo: {
-              light: '#e0e5ec',
-              dark: '#1e2430',
-              ink: '#0f172a',
-              paper: '#f8fafc'
-            },
-            morado: {
-              700: '#6b21a8',
-              600: '#7c3aed',
-              300: '#c4b5fd'
-            }
-          },
-          boxShadow: {
-            neumo: '6px 6px 12px #a3b1c6, -6px -6px 12px #ffffff',
-            'neumo-inset': 'inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff',
-            'neumo-dark': '5px 5px 10px #12161f, -5px -5px 10px #2a3344',
-            'neumo-dark-inset': 'inset 4px 4px 8px #12161f, inset -4px -4px 8px #2a3344'
-          }
-        }
-      }
-    };
-  </script>
-
   <!-- Script de tema: ejecutar inmediatamente para evitar flash -->
   <script>
     (() => {
@@ -141,14 +110,11 @@
   </script>
 
   <!-- CSS de terceros -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
 
-  <!-- Frameworks de utilidad -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- CSS local: se cargan después de Tailwind para que los módulos controlen su cascada -->
+  <!-- CSS de utilidades compilado para producción, seguido por los módulos locales -->
+  <link rel="stylesheet" href="./css/tailwind.generated.css" />
   <link rel="stylesheet" href="./css/fuentes.css" />
   <link rel="stylesheet" href="./css/estilo.css" />
   <link rel="stylesheet" href="./css/iconos.css" />
@@ -163,6 +129,7 @@
   <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js" defer></script>
   <script src="./js/contacto.js" defer></script>
   <script src="./js/dom.js" defer></script>
+  <script src="./js/iconos.js" defer></script>
   <script src="./js/inicio.js" defer></script>
   <script src="./js/servicios.js" defer></script>
   <script src="./js/portafolio.js" defer></script>
@@ -176,6 +143,14 @@
 </head>
 
 <body class="bg-gray-50 text-gray-800">
+  <svg class="theme-filter-defs" aria-hidden="true" focusable="false">
+    <filter id="theme-water-ripple" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="water-noise" />
+      <feDisplacementMap in="SourceGraphic" in2="water-noise" scale="26" xChannelSelector="R" yChannelSelector="G">
+        <animate id="theme-water-distortion" attributeName="scale" values="26;0" dur="620ms" begin="indefinite" fill="freeze" />
+      </feDisplacementMap>
+    </filter>
+  </svg>
 
   <!-- Navbar -->
   <nav id="site-nav" class="sticky top-0 z-50 px-3 pt-3 pb-1 text-white sm:px-5">
@@ -221,12 +196,12 @@
 
       <!-- Botón Toggle Tema -->
       <button id="toggle-theme" class="p-2 text-white hover:text-purple-300 transition focus:outline-none z-10 hidden lg:block">
-        <i class="bi bi-moon-fill text-xl"></i>
+        <i data-icon="luna" class="text-xl"></i>
       </button>
 
       <!-- Botón móvil -->
       <button id="menu-btn" type="button" aria-label="Abrir menú de navegación" class="lg:hidden p-2 text-white focus:outline-none z-10">
-        <i class="fas fa-bars text-2xl"></i>
+        <i data-icon="menu" class="text-2xl"></i>
       </button>
     </div>
 
@@ -245,7 +220,7 @@
               <span class="text-2xl font-bold text-white">Menú</span>
             </div>
             <button id="menu-close" type="button" aria-label="Cerrar menú de navegación" class="p-2 text-white hover:bg-purple-700 rounded-lg transition-all duration-300 focus:outline-none">
-              <i class="fas fa-times text-2xl"></i>
+              <i data-icon="cerrar" class="text-2xl"></i>
             </button>
           </div>
         </div>
@@ -255,35 +230,35 @@
           <li>
             <a href="paginas/inicio.html" data-load="paginas/inicio.html" data-nav-link
                class="flex items-center space-x-4 px-4 py-3 rounded-lg text-white text-lg font-medium transition-all duration-300 hover:bg-purple-800 hover:translate-x-2 group">
-              <i class="fas fa-home text-purple-400 group-hover:text-purple-300 text-xl"></i>
+              <i data-icon="inicio" class="text-purple-400 group-hover:text-purple-300 text-xl"></i>
               <span>Inicio</span>
             </a>
           </li>
           <li>
             <a href="paginas/sobre_nosotros.html" data-load="paginas/sobre_nosotros.html" data-nav-link
                class="flex items-center space-x-4 px-4 py-3 rounded-lg text-white text-lg font-medium transition-all duration-300 hover:bg-purple-800 hover:translate-x-2 group">
-              <i class="fas fa-user text-purple-400 group-hover:text-purple-300 text-xl"></i>
+              <i data-icon="usuario" class="text-purple-400 group-hover:text-purple-300 text-xl"></i>
               <span>Sobre Nosotros</span>
             </a>
           </li>
           <li>
             <a href="paginas/servicios.html" data-load="paginas/servicios.html" data-nav-link
                class="flex items-center space-x-4 px-4 py-3 rounded-lg text-white text-lg font-medium transition-all duration-300 hover:bg-purple-800 hover:translate-x-2 group">
-              <i class="fas fa-cogs text-purple-400 group-hover:text-purple-300 text-xl"></i>
+              <i data-icon="ajustes" class="text-purple-400 group-hover:text-purple-300 text-xl"></i>
               <span>Servicios</span>
             </a>
           </li>
           <li>
             <a href="paginas/portafolio.html" data-load="paginas/portafolio.html" data-nav-link
                class="flex items-center space-x-4 px-4 py-3 rounded-lg text-white text-lg font-medium transition-all duration-300 hover:bg-purple-800 hover:translate-x-2 group">
-              <i class="fas fa-briefcase text-purple-400 group-hover:text-purple-300 text-xl"></i>
+              <i data-icon="portafolio" class="text-purple-400 group-hover:text-purple-300 text-xl"></i>
               <span>Portafolio</span>
             </a>
           </li>
           <li>
             <a href="paginas/contacto.html" data-load="paginas/contacto.html" data-nav-link
                class="flex items-center space-x-4 px-4 py-3 rounded-lg text-white text-lg font-medium transition-all duration-300 hover:bg-purple-800 hover:translate-x-2 group">
-              <i class="fas fa-envelope text-purple-400 group-hover:text-purple-300 text-xl"></i>
+              <i data-icon="correo" class="text-purple-400 group-hover:text-purple-300 text-xl"></i>
               <span>Contacto</span>
             </a>
           </li>
@@ -292,7 +267,7 @@
         <!-- Footer del menú -->
         <div class="border-t-2 border-purple-700 px-6 py-4 bg-gradient-to-t from-purple-950 to-transparent">
           <button id="toggle-theme-mobile" type="button" class="mb-3 flex w-full items-center justify-center gap-2 rounded-xl border border-purple-400/40 px-4 py-3 text-white hover:bg-purple-800" aria-label="Cambiar tema">
-            <i class="bi bi-moon-fill text-lg" aria-hidden="true"></i><span>Modo de color</span>
+            <i data-icon="luna" class="text-lg" aria-hidden="true"></i><span>Modo de color</span>
           </button>
           <p class="text-purple-300 text-sm text-center">© 2026 JOMB</p>
         </div>
@@ -331,23 +306,23 @@
 
   <nav id="mobile-bottom-nav" aria-label="Navegación principal móvil">
     <a href="paginas/inicio.html" data-load="paginas/inicio.html" data-nav-link aria-label="Inicio">
-      <i class="bi bi-house-door-fill" aria-hidden="true"></i>
+      <i data-icon="inicio" class="" aria-hidden="true"></i>
       <span>Inicio</span>
     </a>
     <a href="paginas/sobre_nosotros.html" data-load="paginas/sobre_nosotros.html" data-nav-link aria-label="Sobre nosotros">
-      <i class="bi bi-people-fill" aria-hidden="true"></i>
+      <i data-icon="equipo" class="" aria-hidden="true"></i>
       <span>Nosotros</span>
     </a>
     <a href="paginas/servicios.html" data-load="paginas/servicios.html" data-nav-link aria-label="Servicios">
-      <i class="bi bi-grid-fill" aria-hidden="true"></i>
+      <i data-icon="cuadricula" class="" aria-hidden="true"></i>
       <span>Servicios</span>
     </a>
     <a href="paginas/portafolio.html" data-load="paginas/portafolio.html" data-nav-link aria-label="Portafolio">
-      <i class="bi bi-briefcase-fill" aria-hidden="true"></i>
+      <i data-icon="portafolio" class="" aria-hidden="true"></i>
       <span>Portafolio</span>
     </a>
     <a href="paginas/contacto.html" data-load="paginas/contacto.html" data-nav-link aria-label="Contacto">
-      <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+      <i data-icon="correo" class="" aria-hidden="true"></i>
       <span>Contacto</span>
     </a>
   </nav>
@@ -359,25 +334,25 @@
     <p>© 2026 JOMB. Todos los derechos reservados.</p>
     <nav class="site-footer-socials" aria-label="Redes sociales">
       <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61579810604956" target="_blank" rel="noopener noreferrer" aria-label="JOMB en Facebook" title="Facebook">
-        <i class="bi bi-facebook" aria-hidden="true"></i>
+        <i data-icon="facebook" class="" aria-hidden="true"></i>
       </a>
       <a href="https://www.instagram.com/jomb_tecnologias/" target="_blank" rel="noopener noreferrer" aria-label="JOMB en Instagram" title="Instagram">
-        <i class="bi bi-instagram" aria-hidden="true"></i>
+        <i data-icon="instagram" class="" aria-hidden="true"></i>
       </a>
       <a href="https://github.com/JhojanOMB" target="_blank" rel="noopener noreferrer" aria-label="JOMB en GitHub" title="GitHub">
-        <i class="bi bi-github" aria-hidden="true"></i>
+        <i data-icon="github" class="" aria-hidden="true"></i>
       </a>
     </nav>
     <nav aria-label="Información legal" class="site-footer-links">
       <a href="paginas/privacidad.html" data-load="paginas/privacidad.html">Privacidad y cookies</a>
-      <button type="button" id="cookie-settings">Configurar cookies</button>
+      <button type="button" id="cookie-settings"><i data-icon="cookie" class="cookie-settings-icon" aria-hidden="true"></i>Configurar cookies</button>
     </nav>
   </footer>
 
   <section id="cookie-consent" class="cookie-consent" role="dialog" aria-modal="false"
     aria-labelledby="cookie-title" aria-describedby="cookie-description" hidden>
     <div class="cookie-consent-copy">
-      <h2 id="cookie-title">Tu privacidad importa</h2>
+      <h2 id="cookie-title" class="cookie-consent-heading"><i data-icon="cookie" aria-hidden="true"></i>Tu privacidad importa</h2>
       <p id="cookie-description">
         Usamos almacenamiento local necesario para recordar el tema, la página y tu elección de cookies.
         No activamos analítica ni publicidad. Consulta la
@@ -399,7 +374,7 @@
           aria-label="Volver al inicio"
           class="fixed bottom-6 right-6 p-4 w-14 h-14 rounded-full btn-neumorph"
           title="Volver al inicio">
-    <i class="fas fa-arrow-up"></i>
+    <i data-icon="flechaArriba" class=""></i>
   </button>
 
   <!-- WhatsApp -->
@@ -410,7 +385,7 @@
      aria-label="Escribir por WhatsApp"
      title="Escribir por WhatsApp"
     class="fixed bottom-24 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full">
-      <i class="bi bi-whatsapp text-xl" aria-hidden="true"></i>
+      <i data-icon="whatsapp" class="text-xl" aria-hidden="true"></i>
   </a>
   
 </body>

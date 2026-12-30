@@ -22,13 +22,17 @@
       const questionLabel = document.createElement('span');
       questionLabel.className = 'flex items-center gap-2 font-medium text-gray-800 dark:text-gray-100';
       const questionIcon = document.createElement('i');
-      questionIcon.className = 'fa-solid fa-question-circle text-purple-800 dark:text-purple-300';
+      questionIcon.dataset.icon = 'ayuda';
+      questionIcon.className = 'text-purple-800 dark:text-purple-300';
+      window.jombIcons?.hydrate(questionIcon);
       questionIcon.setAttribute('aria-hidden', 'true');
       const questionText = document.createElement('span');
       questionText.textContent = question;
       questionLabel.append(questionIcon, questionText);
       const arrow = document.createElement('i');
-      arrow.className = 'fa-solid fa-chevron-down text-purple-800 dark:text-purple-300';
+      arrow.dataset.icon = 'flechaAbajo';
+      arrow.className = 'text-purple-800 dark:text-purple-300';
+      window.jombIcons?.hydrate(arrow);
       arrow.setAttribute('aria-hidden', 'true');
       button.append(questionLabel, arrow);
       const content = document.createElement('div');
@@ -47,14 +51,18 @@
         });
         container.querySelectorAll('.faq-toggle').forEach((item) => {
           item.setAttribute('aria-expanded', 'false');
-          const icon = item.querySelector('.fa-chevron-up');
-          if (icon) icon.classList.replace('fa-chevron-up', 'fa-chevron-down');
+          const icon = item.querySelector('[data-icon="flechaArriba"]');
+          if (icon) {
+            icon.dataset.icon = 'flechaAbajo';
+            window.jombIcons?.hydrate(icon);
+          }
         });
         if (!isOpen) {
           content.style.maxHeight = `${content.scrollHeight}px`;
           content.setAttribute('aria-hidden', 'false');
           button.setAttribute('aria-expanded', 'true');
-          arrow.classList.replace('fa-chevron-down', 'fa-chevron-up');
+          arrow.dataset.icon = 'flechaArriba';
+          window.jombIcons?.hydrate(arrow);
         }
       });
       wrapper.append(button, content);
