@@ -7,8 +7,8 @@
   const proyectos = [
     { nombre: 'Tienda JOMB', descripcion: 'E-commerce con carrito dinamico y pasarela de pagos en linea.', imagen: assetPath('img/Tienda_jomb/Dashboard.png'), detalle: 'paginas/portafolio/tienda-online.html', category: 'web', tech: ['Django', 'Wompi', 'Tailwind', 'Angular'] },
     { nombre: 'Masivos OLE! Logistics', descripcion: 'Plataforma para centralizar cotizaciones de transporte y consultar indicadores de fletes.', imagen: assetPath('img/ole_logistics/camion.webp'), detalle: 'paginas/portafolio/masivos-ole-logistics.html', category: 'web', tech: ['Django', 'Bootstrap', 'Chart.js'] },
-    { nombre: 'Finanworld', descripcion: 'Sistema de creditos de libranza para pensionados.', imagen: assetPath('img/JOMB.webp'), detalle: 'paginas/portafolio/finanworld.html', category: 'web', tech: ['Django', 'Tailwind'] },
-    { nombre: 'Youtube-JOMB', descripcion: 'Aplicativo para descargar videos y audios en Windows y Linux.', imagen: assetPath('img/JOMB.webp'), detalle: 'paginas/portafolio/youtube-jomb.html', category: 'desktop', tech: ['Python', 'Tkinter', 'Pytube'] }
+    { nombre: 'Finanworld', descripcion: 'Sistema de creditos de libranza para pensionados.', imagen: assetPath('img/finanworld.webp'), detalle: 'paginas/portafolio/finanworld.html', category: 'web', tech: ['Django', 'Tailwind'] },
+    { nombre: 'Youtube-JOMB', descripcion: 'Aplicativo para descargar videos y audios en Windows y Linux.', imagen: assetPath('img/jomb_youtube/principal.webp'), detalle: 'paginas/portafolio/youtube-jomb.html', category: 'desktop', tech: ['Python', 'Tkinter', 'Pytube'] }
   ];
 
   const diseños = [
