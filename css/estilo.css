@@ -28,6 +28,48 @@ body {
   transition-timing-function: ease !important;
 }
 
+/* Overlay de expansión de tema desde el botón (efecto agua) */
+.theme-reveal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: inherit;
+  clip-path: circle(0 at var(--theme-origin-x, 50%) var(--theme-origin-y, 50%));
+  pointer-events: none;
+  z-index: 9999;
+  filter: url(#theme-water-ripple);
+}
+
+/* Contenedor de anillos de onda (ripple) */
+.theme-ripple-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  overflow: hidden;
+}
+
+/* Anillo individual de onda de agua */
+.theme-ripple-ring {
+  position: absolute;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+}
+
+/* En tema oscuro, las ondas usan color morado tenue */
+[data-bs-theme="dark"] .theme-ripple-ring {
+  border-color: rgba(124, 58, 237, 0.45);
+  box-shadow: 0 0 14px rgba(124, 58, 237, 0.35);
+}
+
+/* En tema claro, las ondas usan color morado claro */
+[data-bs-theme="light"] .theme-ripple-ring,
+body:not([data-bs-theme]) .theme-ripple-ring {
+  border-color: rgba(107, 33, 168, 0.35);
+  box-shadow: 0 0 12px rgba(107, 33, 168, 0.2);
+}
+
 .theme-filter-defs {
   position: absolute;
   width: 0;

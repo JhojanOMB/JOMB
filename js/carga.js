@@ -63,6 +63,12 @@
         console.error(`No se pudo inicializar el módulo ${name}:`, error);
       }
     });
+
+    try {
+      window.inicializarAnimaciones?.();
+    } catch (error) {
+      console.error('No se pudo inicializar el módulo de animaciones:', error);
+    }
   }
 
   function actualizarNavegacion(page) {
@@ -138,6 +144,7 @@
     main.setAttribute('aria-busy', 'false');
     main.classList.remove('is-loading');
     if (enterTimer !== null) window.clearTimeout(enterTimer);
+    anime.remove('.anime-inicio');
     main.classList.remove('is-leaving', 'is-entering');
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       void main.offsetWidth;
