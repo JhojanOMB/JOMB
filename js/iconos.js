@@ -29,7 +29,7 @@
     ayuda: 'hgi-help-circle',
     inicio: 'hgi-home-01',
     instagram: 'hgi-instagram',
-    rayo: 'hgi-lightning-01',
+    rayo: 'hgi-flash',
     ubicacion: 'hgi-location-01',
     candado: 'hgi-lock',
     correo: 'hgi-mail-01',
@@ -66,7 +66,7 @@
     descargar: 'hgi-download-01',
     video: 'hgi-video-01',
     audio: 'hgi-music-note-01',
-    carpeta: 'hgi-folder-01',
+    carpeta: 'hgi-folder-02',
     listo: 'hgi-checkmark-circle-02',
     volver: 'hgi-arrow-left-01',
   });
